@@ -113,7 +113,7 @@ class _BriefingBody extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               _InfoBox(Icons.timer, '$mins MIN', 'TIME LIMIT'),
-              _InfoBox(Icons.layers, '5', 'LEVELS'),
+              _InfoBox(Icons.layers, '6', 'LEVELS'),
             ],
           ),
           const SizedBox(height: 28),
