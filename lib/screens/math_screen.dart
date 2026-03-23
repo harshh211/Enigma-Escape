@@ -5,6 +5,8 @@ import '../utils/app_theme.dart';
 import '../widgets/hint_overlay.dart';
 import '../widgets/timer_widget.dart';
 
+
+// Goal: Dteramin the numeric value of EYE (Yellow)
 class MathScreen extends StatefulWidget {
   const MathScreen({super.key});
 
@@ -25,7 +27,7 @@ class _MathScreenState extends State<MathScreen> {
       context.read<GameProvider>().startTimer();
     });
   }
-
+// Alawys disoise cintrolers to prevent memery leak 
   @override
   void dispose() {
     _yellowController.dispose();
@@ -34,7 +36,7 @@ class _MathScreenState extends State<MathScreen> {
 
   void _checkAnswer() {
     final yellowText = _yellowController.text.trim();
-
+// Validate entry 
     if (yellowText.isEmpty) {
       setState(() {
         _message = 'Please enter a value.';
@@ -126,7 +128,7 @@ class _MathScreenState extends State<MathScreen> {
       ),
     );
   }
-
+// FOr icon  to color (viusla clue )
   IconData _iconForColor(Color color) {
     if (color == Colors.white) {
       return Icons.notifications_active;
@@ -203,7 +205,7 @@ class _MathScreenState extends State<MathScreen> {
       ],
     );
   }
-
+// Legend item explaining what each color represent 
   Widget _buildLegend() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
