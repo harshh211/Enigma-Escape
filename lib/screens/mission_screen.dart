@@ -10,6 +10,7 @@ class MissionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    //This acess game state using Provider 
     final game = context.watch<GameProvider>();
 
     if (game.activePuzzle == null) {
@@ -21,7 +22,7 @@ class MissionScreen extends StatelessWidget {
         ),
       );
     }
-
+    // Show result If game is gone 
     if (game.sessionComplete) return _ResultScreen();
 
     return Stack(
@@ -69,7 +70,7 @@ class MissionScreen extends StatelessWidget {
     }
   }
 }
-
+// Widget that build the mission briefing content 
 class _BriefingBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -233,7 +234,7 @@ class _Section extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(title,
-                style: const TextStyle(
+                            style: const TextStyle(
                     fontSize: 11,
                     letterSpacing: 1.5,
                     color: AppColors.textSecondary,
