@@ -94,7 +94,7 @@ class DatabaseHelper {
       'type': 'wordSearch',
       'text': 'The number is between 1 - 5.',
       'reason': 'Level 6 hint',
-      'priority': 10,
+      'priority': 9,
 });
   }
 
