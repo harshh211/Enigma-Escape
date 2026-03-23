@@ -260,7 +260,7 @@ class _WordSearchScreenState extends State<WordSearchScreen> {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(4),
                           child: LinearProgressIndicator(
-                            value: _hintUnlocked ? 1 : (15 - _hintCountdown) / 15,
+                            value: _hintUnlocked ? 1 : (5 - _hintCountdown) / 5,
                             backgroundColor: AppColors.surfaceLight,
                             valueColor: const AlwaysStoppedAnimation(AppColors.accent),
                             minHeight: 4,),), ),]),),

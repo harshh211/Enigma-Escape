@@ -72,7 +72,7 @@ class StoryScreen extends StatelessWidget {
                       Icon(Icons.gavel,
                           color: AppColors.accent, size: 18),
                       SizedBox(width: 8),
-                      Text('CASE CLOSED',
+                      Text('FIND THE EYE?',
                           style: TextStyle(
                               color: AppColors.accent,
                               fontSize: 11,

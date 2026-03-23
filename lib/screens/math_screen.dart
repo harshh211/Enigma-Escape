@@ -182,7 +182,7 @@ class _MathScreenState extends State<MathScreen> {
 
     final hintProgress = game.hintAvailable
         ? 0.30
-        : (30 - game.hintCooldownRemaining) / 10;
+        : (60 - game.hintCooldownRemaining) / 60;
 
     return Stack(
       children: [
