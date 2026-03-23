@@ -19,10 +19,10 @@ class AppColors {
 class AppTheme {
   static ThemeData get dark => ThemeData(
         brightness: Brightness.dark,
-        scaffoldBackgroundColor: AppColors.background,
+        scaffoldBackgroundColor: const Color.fromARGB(255, 31, 31, 62),
         colorScheme: const ColorScheme.dark(
           primary: AppColors.primary,
-          secondary: AppColors.accent,
+          secondary: Color.fromARGB(255, 177, 87, 234),
           surface: AppColors.surface,
           error: AppColors.error,
         ),
