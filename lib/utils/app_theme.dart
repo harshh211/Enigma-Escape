@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-
+// COlor Theme 
 class AppColors {
   static const background    = Color(0xFF0D0D1A);
   static const surface       = Color(0xFF16213E);
   static const surfaceLight  = Color(0xFF1A2A4A);
-  static const primary       = Color(0xFFE8B86D);   // gold
-  static const accent        = Color(0xFFB86DE8);   // purple
-  static const accentBlue    = Color(0xFF6DD5E8);   // cyan
+  static const primary       = Color(0xFFE8B86D);   
+  static const accent        = Color(0xFFB86DE8);   
+  static const accentBlue    = Color(0xFF6DD5E8);   
   static const textPrimary   = Color(0xFFE0E0F0);
   static const textSecondary = Color(0xFF8888AA);
   static const success       = Color(0xFF50C878);
