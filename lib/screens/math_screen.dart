@@ -63,7 +63,7 @@ class _MathScreenState extends State<MathScreen> {
     if (isCorrect) {
       setState(() {
         _solved = true;
-        _message = 'Correct! Yellow = $yellow';
+        _message = 'Correct! Eye = $yellow';
       });
       context.read<GameProvider>().completeLevel('Key');
     } else {
@@ -79,6 +79,68 @@ class _MathScreenState extends State<MathScreen> {
       _message = '';
       _solved = false;
     });
+  }
+
+  void _showHintDialog() {
+    final game = context.read<GameProvider>();
+    try {
+      game.requestHint();
+    } catch (_) {}
+
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: AppColors.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+        title: const Row(
+          children: [
+            Icon(Icons.psychology, color: AppColors.accent),
+            SizedBox(width: 8),
+            Text(
+              'AI Hint',
+              style: TextStyle(
+                color: AppColors.textPrimary,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        ),
+        content: const Text(
+          ' The Alarm (white) = 1'
+          ' The Leaser (red) = 8',
+          style: TextStyle(
+            color: AppColors.textSecondary,
+            fontSize: 14,
+            height: 1.5,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  IconData _iconForColor(Color color) {
+    if (color == Colors.white) {
+      return Icons.notifications_active;
+    } else if (color == Colors.red) {
+      return Icons.gps_fixed; 
+    } else {
+      return Icons.remove_red_eye; 
+    }
+  }
+
+  Color _iconColorForCircle(Color color) {
+    if (color == Colors.white) {
+      return Colors.black87;
+    }
+    return Colors.white;
   }
 
   Widget _circle(Color color, {double size = 48}) {
@@ -97,6 +159,13 @@ class _MathScreenState extends State<MathScreen> {
           ),
         ],
       ),
+      child: Center(
+        child: Icon(
+          _iconForColor(color),
+          color: _iconColorForCircle(color),
+          size: size * 0.5,
+        ),
+      ),
     );
   }
 
@@ -111,6 +180,39 @@ class _MathScreenState extends State<MathScreen> {
             ),
           )
           .toList(),
+    );
+  }
+
+  Widget _legendItem({
+    required Color color,
+    required String label,
+  }) {
+    return Column(
+      children: [
+        _circle(color, size: 34),
+        const SizedBox(height: 6),
+        Text(
+          label,
+          style: const TextStyle(
+            color: Colors.white70,
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildLegend() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        _legendItem(color: Colors.white, label: 'Alarm'),
+        const SizedBox(width: 20),
+        _legendItem(color: Colors.red, label: 'Laser'),
+        const SizedBox(width: 20),
+        _legendItem(color: Colors.yellow.shade700, label: 'Eye'),
+      ],
     );
   }
 
@@ -180,15 +282,15 @@ class _MathScreenState extends State<MathScreen> {
     const Color red = Colors.red;
     final Color yellow = Colors.yellow.shade700;
 
-    final hintProgress = game.hintAvailable
-        ? 0.30
-        : (30 - game.hintCooldownRemaining) / 10;
+    final double hintProgress = game.hintAvailable
+        ? 1.0
+        : ((30 - game.hintCooldownRemaining) / 30).clamp(0.0, 1.0);
 
     return Stack(
       children: [
         Scaffold(
           appBar: AppBar(
-            title: const Text('LEVEL 6 — CIRCLE MATH'),
+            title: const Text('LEVEL 6 — FIND THE EYE'),
             automaticallyImplyLeading: false,
             leading: IconButton(
               icon: const Icon(Icons.arrow_back),
@@ -199,7 +301,7 @@ class _MathScreenState extends State<MathScreen> {
                 child: Padding(
                   padding: const EdgeInsets.only(right: 16),
                   child: Text(
-                    'YELLOW ONLY',
+                    'EYE',
                     style: const TextStyle(
                       color: AppColors.primary,
                       fontWeight: FontWeight.bold,
@@ -257,36 +359,25 @@ class _MathScreenState extends State<MathScreen> {
                 ),
               ),
 
-              if (game.hintAvailable)
-                Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton.icon(
-                      onPressed: () => context.read<GameProvider>().requestHint(),
-                      icon: const Icon(Icons.psychology),
-                      label: const Text('GET AI HINT'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.accent,
-                        foregroundColor: Colors.white,
-                      ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton.icon(
+                    onPressed: game.hintAvailable ? _showHintDialog : null,
+                    icon: const Icon(Icons.psychology),
+                    label: Text(
+                      game.hintAvailable
+                          ? 'GET AI HINT'
+                          : 'WAIT ${game.hintCooldownRemaining}s',
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.accent,
+                      foregroundColor: Colors.white,
+                      disabledBackgroundColor: AppColors.surfaceLight,
+                      disabledForegroundColor: Colors.white54,
                     ),
                   ),
-                ),
-
-              Container(
-                width: double.infinity,
-                color: AppColors.surface,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                child: const Text(
-                  'Solve the circle math puzzle and enter only the yellow digit.',
-                  style: TextStyle(
-                    color: AppColors.textSecondary,
-                    fontSize: 12,
-                  ),
-                  textAlign: TextAlign.center,
                 ),
               ),
 
@@ -311,7 +402,7 @@ class _MathScreenState extends State<MathScreen> {
                         child: Column(
                           children: [
                             const Text(
-                              'WHAT NUMBER IS THE\nYELLOW CIRCLE?',
+                              'ALARM + LASER + EYE\nWHAT NUMBER IS THE EYE?',
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: Colors.white70,
@@ -321,6 +412,8 @@ class _MathScreenState extends State<MathScreen> {
                                 height: 1.4,
                               ),
                             ),
+                            const SizedBox(height: 16),
+                            _buildLegend(),
                             const SizedBox(height: 24),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -367,7 +460,7 @@ class _MathScreenState extends State<MathScreen> {
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: const Text(
-                                'ENTER ONLY THE YELLOW DIGIT',
+                                'ENTER ONLY THE EYE DIGIT',
                                 style: TextStyle(
                                   color: Colors.white54,
                                   fontSize: 11,
@@ -383,7 +476,7 @@ class _MathScreenState extends State<MathScreen> {
                       const SizedBox(height: 28),
 
                       _digitInput(
-                        label: 'YELLOW',
+                        label: 'EYE',
                         color: yellow,
                         controller: _yellowController,
                       ),
