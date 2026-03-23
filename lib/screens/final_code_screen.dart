@@ -94,7 +94,7 @@ class _FinalCodeScreenState extends State<FinalCodeScreen> {
                     fontSize: 18,
                     fontWeight: FontWeight.bold)),
             const SizedBox(height: 16),
-            const Text('See you again!',
+            const Text('Hope to See you again!',
                 style: TextStyle(
                     color: AppColors.textSecondary,
                     fontSize: 14,
