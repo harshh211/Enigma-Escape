@@ -109,7 +109,8 @@ class _MathScreenState extends State<MathScreen> {
         ),
         content: const Text(
           ' The Alarm (white) = 1'
-          ' The Leaser (red) = 8',
+          ' The Leaser (red) = 8'
+          ' The Eye (yellow) = 5',
           style: TextStyle(
             color: AppColors.textSecondary,
             fontSize: 14,
