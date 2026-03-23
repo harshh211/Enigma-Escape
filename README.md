@@ -30,7 +30,7 @@ Enigma Escape challenges players with a series of unique puzzles across **6 leve
 6. **Find the Eye**  
    Use logic and observation to uncover the final clue.
 
-Hope You Esacpe on time! 
+Hope You Esacpe on time! ⏰
 
 ## ⏱️ Features
 
